@@ -1,0 +1,54 @@
+<h1>Nuevo Estudiante</h1>
+
+<%= form_with(model: @estudiante, local: true) do |f| %>
+  <% if @estudiante.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@estudiante.errors.count, "error") %> impidieron que se guardara este estudiante:</h2>
+      <ul>
+        <% @estudiante.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :nombres, style: "color: black;" %><br>
+    <%= f.text_field :nombres, style: "border: 2px solid red; background-color: white;" %>
+  </div>
+
+  <div>
+    <%= f.label :apellidos, style: "color: black;" %><br>
+    <%= f.text_field :apellidos, style: "border: 2px solid red; background-color: white;" %>
+  </div>
+
+  <div>
+    <%= f.label :carrera, style: "color: black;" %><br>
+    <%= f.text_field :carrera, style: "border: 2px solid red; background-color: white;" %>
+  </div>
+
+  <div>
+    <%= f.label :carnet, style: "color: black;" %><br>
+    <%= f.text_field :carnet, style: "border: 2px solid red; background-color: white;" %>
+  </div>
+
+  <div>
+    <%= f.label :fecha_nacimiento, style: "color: black;" %><br>
+    <%= f.date_select :fecha_nacimiento, start_year: 1990, end_year: 2030 %>
+  </div>
+
+  <div>
+    <%= f.label :edad, style: "color: black;" %><br>
+    <%= f.number_field :edad, style: "border: 2px solid red; background-color: white;" %>
+  </div>
+
+  <div>
+    <%= f.label :celular, style: "color: black;" %><br>
+    <%= f.text_field :celular, style: "border: 2px solid red; background-color: white;" %>
+  </div>
+
+  <div>
+    <%= f.submit "Crear Estudiante" %>
+    <%= link_to "Volver", estudiantes_path %>
+  </div>
+<% end %>

@@ -1,0 +1,38 @@
+/* Estilos globales para los formularios de Estudiantes */
+
+/* Labels negros */
+label {
+  background-color: red;
+  color: black;
+}
+
+/* Inputs con borde rojo y fondo blanco */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  border: 2px solid red;
+  background-color: white;
+  padding: 5px;
+  border-radius: 3px;
+}
+
+.inline-form {
+  display: inline;
+}
+
+.inline-form input[type="submit"] {
+  background: none;
+  border: none;
+  color: blue;       /* color del texto */
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
+
+
+
+
+

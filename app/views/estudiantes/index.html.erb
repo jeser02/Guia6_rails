@@ -1,0 +1,37 @@
+<h1>Estudiantes</h1>
+
+<p><%= link_to "New Estudiante", new_estudiante_path %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombres</th>
+      <th>Apellidos</th>
+      <th>Carrera</th>
+      <th>Carnet</th>
+      <th>Fecha nacimiento</th>
+      <th>Edad</th>
+      <th>Celular</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @estudiantes.each do |est| %>
+      <tr>
+        <td><%= est.nombres %></td>
+        <td><%= est.apellidos %></td>
+        <td><%= est.carrera %></td>
+        <td><%= est.carnet %></td>
+        <td><%= est.fecha_nacimiento %></td>
+        <td><%= est.edad %></td>
+        <td><%= est.celular %></td>
+        <td>
+          <%= link_to "Show", est %> |
+          <%= link_to "Edit", edit_estudiante_path(est) %> |
+         <%= button_to "Destroy", est, method: :delete, data: { confirm: "¿Seguro?" }, form_class: "inline-form" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
